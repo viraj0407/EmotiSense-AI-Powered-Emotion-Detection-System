@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101322" />
+  <title>EmotiSense — Emotion Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="EmotiSense home">
+      <span class="brand-mark">e</span>
+      <span>Emoti<span class="brand-accent">Sense</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="serverStatus">Checking API...</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> AI-POWERED TEXT ANALYSIS</div>
+      <h1>Lets Understand the <span class="gradient-text">feeling</span><br class="desktop-break"> behind the words.</h1>
+      <p class="hero-copy">Explore the emotion in any sentence with a deep-learning model. Write what’s on your mind and let EmotiSense read between the lines.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="input-panel panel">
+        <div class="panel-heading">
+          <div>
+            <span class="step-label">01 / YOUR TEXT</span>
+            <h2>What would you like to analyze?</h2>
+          </div>
+          <span class="sparkle" aria-hidden="true">✳</span>
+        </div>
+
+        <label class="sr-only" for="textInput">Enter text for emotion analysis</label>
+        <textarea id="textInput" maxlength="2000" placeholder="Type a thought, a message, or a sentence here..."></textarea>
+        <div class="input-meta">
+          <span>Be yourself. Your text stays in this session.</span>
+          <span id="charCount">0 / 2000</span>
+        </div>
+
+        <div class="examples">
+          <span class="examples-label">TRY AN EXAMPLE</span>
+          <button class="example-chip" data-text="I feel so happy and excited about the future!">😄 Happy</button>
+          <button class="example-chip" data-text="I miss the people and moments that made me feel at home.">😢 Sad</button>
+          <button class="example-chip" data-text="I am worried about what might happen tomorrow.">😨 Worried</button>
+        </div>
+
+        <button class="analyze-btn" id="analyzeBtn">
+          <span class="button-label">Analyze emotion</span>
+          <span class="button-arrow">↗</span>
+        </button>
+        <p class="error-message" id="errorMessage" role="alert"></p>
+      </div>
+
+      <aside class="result-panel panel" id="resultPanel">
+        <div class="panel-heading result-heading">
+          <div>
+            <span class="step-label">02 / ANALYSIS</span>
+            <h2>Your emotional snapshot</h2>
+          </div>
+          <span class="result-icon">✧</span>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="orbit">
+            <div class="orbit-core">✳</div>
+            <span class="orbit-emoji emoji-one">😄</span>
+            <span class="orbit-emoji emoji-two">❤️</span>
+            <span class="orbit-emoji emoji-three">😲</span>
+            <span class="orbit-emoji emoji-four">😢</span>
+          </div>
+          <h3>Your result will appear here</h3>
+          <p>Enter a sentence and select <strong>Analyze emotion</strong> to see the model’s prediction.</p>
+        </div>
+
+        <div class="result-content hidden" id="resultContent">
+          <div class="primary-emotion">
+            <div class="emotion-emoji" id="emotionEmoji">😄</div>
+            <div>
+              <span class="result-caption">MOST LIKELY EMOTION</span>
+              <h3 id="predictedEmotion">Joy</h3>
+              <p id="confidenceText">0% confidence</p>
+            </div>
+          </div>
+          <div class="confidence-track"><div class="confidence-fill" id="confidenceFill"></div></div>
+
+          <div class="breakdown-header">
+            <h3>Emotion breakdown</h3>
+            <span>MODEL PROBABILITIES</span>
+          </div>
+          <div class="probability-list" id="probabilityList"></div>
+          <p class="disclaimer">Predictions are model estimates and may not capture context, sarcasm, or every nuance of human emotion.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="emotion-key">
+      <div class="key-heading">
+        <span class="step-label">THE MODEL CAN DETECT</span>
+        <span class="key-note">6 emotion categories</span>
+      </div>
+      <div class="emotion-grid">
+        <div class="emotion-item"><span>😢</span><strong>Sadness</strong></div>
+        <div class="emotion-item"><span>😄</span><strong>Joy</strong></div>
+        <div class="emotion-item"><span>❤️</span><strong>Love</strong></div>
+        <div class="emotion-item"><span>😠</span><strong>Anger</strong></div>
+        <div class="emotion-item"><span>😨</span><strong>Fear</strong></div>
+        <div class="emotion-item"><span>😲</span><strong>Surprise</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>EmotiSense</span> · Built with a BiGRU deep-learning model</footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>
