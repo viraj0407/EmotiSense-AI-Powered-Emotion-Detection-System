@@ -1,7 +1,9 @@
 # 🧠 EmotiSense – AI-Powered Emotion Detection System
 
 EmotiSense is an AI-powered text emotion detection application that uses a **Bidirectional Gated Recurrent Unit (BiGRU)** deep learning model to identify emotions from user-provided text.
-Live: https://emotisense-ai-powered-emotion-detection-system-bhahrbhnfqwg2kw.streamlit.app/
+
+Live demo: https://emotisense-ai-powered-emotion-detection-system-bhahrbhnfqwg2kw.streamlit.app/
+
 The application analyzes text and predicts one of six emotions: **Joy, Sadness, Love, Anger, Fear, and Surprise**. It provides an interactive interface to display the predicted emotion, confidence score, and emotion probability distribution.
 
 ## 🚀 Features
