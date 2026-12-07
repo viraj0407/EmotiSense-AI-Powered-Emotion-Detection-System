@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pydantic
+tensorflow-cpu
+numpy
+h5py 
+streamlit
